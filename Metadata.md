@@ -31,9 +31,13 @@ Metadata for a given factfinder variable are structured as follows
 ```
 
 **pff_variable**: The field name, as it appears in the final Population FactFinder data files (not a display name) and as it gets called by the main `Calculate` class
+
 **base_variable**: The pff_variable name of the associated base variable. This is the denominator when calculating percent estimates and percent MOEs
+
 **census_variable**: A list containing all input census variables for a given factfinder variable. These are listed without an "E" or "M" suffix
+
 **domain**: Used for filtering of final outputs. For variables used in Population FactFinder, these are "housing", "demographic", "economic", or "social". For variables used only in the Community Profiles datasets, the domain is "community_profiles".
+
 **rounding**: Variable-specific number of digits for rounding final output estimates and MOEs
 
 
