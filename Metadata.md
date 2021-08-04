@@ -43,4 +43,4 @@ Metadata for a given factfinder variable are structured as follows
 
 ## Metadata class
 
-The `Metadata` class parses and reads the metadata json files. 
+The [`Metadata` class](https://github.com/NYCPlanning/db-factfinder/blob/dev/factfinder/metadata.py) parses and reads the metadata json files. 
