@@ -17,9 +17,11 @@ Median = (Lower boundary of the median-containing bin)
             * (Difference between lower and upper boundaries of the median-containing group) / (Number of counts within the median-containing group)
 ```
 
+## Top and bottom coding
+
+Some medians undergo top- or bottom-coding, as described in the top_coding and bottom_coding sections of the median [metadata](https://github.com/NYCPlanning/db-factfinder/wiki/Metadata).
 
 ## MOE calculation
 
 
-## Top and bottom coding
 
