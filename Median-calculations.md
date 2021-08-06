@@ -19,7 +19,7 @@ Median = (Lower boundary of the median-containing bin)
 
 ## Top and bottom coding
 
-Some medians undergo top- or bottom-coding, as described in the top_coding and bottom_coding sections of the median [metadata](https://github.com/NYCPlanning/db-factfinder/wiki/Metadata).
+Some medians undergo top- or bottom-coding, as described in the top_coding and bottom_coding sections of the median [metadata](https://github.com/NYCPlanning/db-factfinder/wiki/Metadata#median-metadata).
 
 ## MOE calculation
 
