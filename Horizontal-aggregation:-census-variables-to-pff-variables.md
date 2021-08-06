@@ -67,4 +67,10 @@ Several PFF variables are medians, rather than counts. These include:
 - `mdvl`
 - `mdgr`
 
-For more detail on median calculation, as implemented in the [`Median` class](https://github.com/NYCPlanning/db-factfinder/blob/dev/factfinder/median.py), see the [median calculation documentation page](https://github.com/NYCPlanning/db-factfinder/wiki/Median-calculations).
+Estimate and MOE calculation for medians occurs in the method [`calculate_e_m_median`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/calculate.py#L128-L164) of the `Calculate` class. This method calculates medians by:
+1. Extracting ranges, design factors, and booleans indicating whether top and bottom coding are appropriate from the metadata class (see metadata documentation for more information).
+2. Downloading and calculating the estimate and MOE for all input variables. For medians, input variables are counts within a given bin. For example, a count of people ages 5 to 9 is an input for median age.
+3. Pivoting the outputs of step 2 to create a table with each row representing a geoid, where each input pff variable corresponds with two columns (one estimate column and one MOE column). 
+4. Combine columns (a form of horizontal aggregation), using formulas contained in the `Median` class.
+
+For more detail on median calculation, as implemented in the [`Median` class](https://github.com/NYCPlanning/db-factfinder/blob/dev/factfinder/median.py), see the [median calculation documentation page](https://github.com/NYCPlanning/db-factfinder/wiki/Median-calculations). 
