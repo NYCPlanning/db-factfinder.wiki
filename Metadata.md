@@ -43,6 +43,30 @@ Metadata for a given factfinder variable are structured as follows
 
 ## Median metadata
 
+Variables that are medians have additional metadata, as follows.
+
+```
+"mdage": {
+        "design_factor": 1.1,
+        "top_coding": true,
+        "bottom_coding": true,
+        "ranges": {
+            "mdpop0t4": [
+                0,
+                4.9999
+            ],
+            "mdpop5t9": [
+                5,
+                9.9999
+            ],
+            ...
+            "mdpop85pl": [
+                85,
+                115
+            ]
+        }
+```
+
 ## Metadata class
 
 The [`Metadata` class](https://github.com/NYCPlanning/db-factfinder/blob/dev/factfinder/metadata.py) parses and reads the metadata json files as a whole. This class contains properties differentiating different types of population factfinder variables. These lists inform which methodology is appropriate when aggregating census variables (either horizontally or vertically) to calculate a pff_variable.
