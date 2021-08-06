@@ -41,6 +41,8 @@ Metadata for a given factfinder variable are structured as follows
 **rounding**: Variable-specific number of digits for rounding final output estimates and MOEs
 
 
+## Median metadata
+
 ## Metadata class
 
 The [`Metadata` class](https://github.com/NYCPlanning/db-factfinder/blob/dev/factfinder/metadata.py) parses and reads the metadata json files as a whole. This class contains properties differentiating different types of population factfinder variables. These lists inform which methodology is appropriate when aggregating census variables (either horizontally or vertically) to calculate a pff_variable.
