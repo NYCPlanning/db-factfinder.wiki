@@ -4,6 +4,19 @@ Methods for calculating the median estimate and MOE for a given geography are in
 
 ## Estimate calculation
 
+Median estimates are calculated from count estimates of binned data. For example, median age estimates are calculated from counts estimates of various age groups (0-4, 5-9, etc.). Calculating median estimates from binned data occurs in the [`median` method](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L29-L64) of the `Median` class. This method calculates the median estimate by:
+
+1) Calculating the sum of all counts (N) within all input bins
+2) Using the cumulative distribution of counts within bins, identifies which bin contains N/2
+3) Using linear interpolation to estimate where within the bin identified in step 2 the median lies
+    - First, the difference between N/2 and the number of units accounted for by all lower bins represents how far within the median-containing bin the median lies.
+    - The median is assigned as that difference, times the width of the bin divided by the number of counts in that bin. 
+```
+Median = (Lower boundary of the median-containing bin) 
+          + (N/2 - (Number of units accounted for by bins below median-containing bin)) 
+            * (Difference between lower and upper boundaries of the median-containing group) / (Number of counts within the median-containing group)
+```
+
 
 ## MOE calculation
 
