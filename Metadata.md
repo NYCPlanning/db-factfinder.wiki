@@ -66,7 +66,7 @@ Variables that are medians have additional metadata, as follows.
             ]
         }
 ```
-**design_factor**:
+**design_factor**: [design factors](https://census.gov/content/dam/Census/library/publications/2010/acs/Chapter_12_RevisedDec2010.pdf)
 
 
 ## Metadata class
