@@ -45,7 +45,7 @@ Metadata for a given factfinder variable are structured as follows
 
 Variables that are medians have additional metadata, as follows.
 
-```
+```json
 "mdage": {
         "design_factor": 1.1,
         "top_coding": true,
