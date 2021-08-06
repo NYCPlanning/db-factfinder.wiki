@@ -9,6 +9,7 @@ In order to calculate estimates and margins of error for pff variables, input ce
 | tract 1 | 10 | 1 | 20 | 2 |
 | tract 2 | 30 | 3 | 40 | 4 |
 
+Horizontal aggregation (excluding aggregations described in the "Exceptions" section below) happens in the [`aggregate_horizontal`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/calculate.py#L89-L104) method of the `Calculate` class.
 
 ### Calculating estimates of sums
 
@@ -28,10 +29,6 @@ Because input variables are (presumably) independent, the margin of error for ag
 | tract 1 | sqrt(1^2 + 2^2) = sqrt(5) |
 | tract 2 | sqrt(3^2 + 4^2)  = sqrt(25) |
 
-
-## Implementation
-
-Horizontal aggregation happens in the [`aggregate_horizontal`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/calculate.py#L89-L104) method of the `Calculate` class.
 
 ## Exceptions
 
