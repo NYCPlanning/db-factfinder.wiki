@@ -66,6 +66,8 @@ Variables that are medians have additional metadata, as follows.
             ]
         }
 ```
+**design_factor**:
+
 
 ## Metadata class
 
@@ -79,7 +81,7 @@ The [`Metadata` class](https://github.com/NYCPlanning/db-factfinder/blob/dev/fac
 - [`base_variables`](https://github.com/NYCPlanning/db-factfinder/blob/66094c6178ab42392552096539c1ba9065450953/factfinder/metadata.py#L97-L101) is a list of all pff_variables that serve as the base (denominator) for the percent and percent MOE calculation of another pff_variable.
 
 Other methods include:
-- [`get_design_factor`](https://github.com/NYCPlanning/db-factfinder/blob/66094c6178ab42392552096539c1ba9065450953/factfinder/metadata.py#L140-L146), which returns the [design factor](census.gov/content/dam/Census/library/publications/2010/acs/Chapter_12_RevisedDec2010.pdf) associated with a given median pff_variable.
+- [`get_design_factor`](https://github.com/NYCPlanning/db-factfinder/blob/66094c6178ab42392552096539c1ba9065450953/factfinder/metadata.py#L140-L146), which returns the [design factor](https://census.gov/content/dam/Census/library/publications/2010/acs/Chapter_12_RevisedDec2010.pdf) associated with a given median pff_variable.
 - [`get_special_base_variable`](https://github.com/NYCPlanning/db-factfinder/blob/66094c6178ab42392552096539c1ba9065450953/factfinder/metadata.py#L103-L111), which returns a list of the input pff_variables needed to calculate a given special pff_variable.
 
 ## Variable class
