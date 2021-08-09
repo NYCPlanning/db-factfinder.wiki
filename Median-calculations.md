@@ -41,7 +41,9 @@ From here, `lower_bin`, `upper_bin`, and the ranges are used to calculate the fo
 - C1: The cumulative percentage of units strictly less than A1 (all units accounted for by bins up to the one containing the boundary)
 - C2: The cumulative percentage of units strictly less than A2 (all units accounted for by bins up to and including the one containing the boundary)
 
-A1, A2, C1, and C2 get calculated relative to both `lower_bin` and `upper_bin`. For example, `A1_l` is the lower end of the range associated with the bin containing `p_lower` -- `lower_bin`.  `A1_u` is the lower end of the range associated with the bin containing `p_upper` -- `upper_bin`. In general, if `lower_bin` = `upper_bin`, `A1_l = A1_u`, etc.
+Calculation of A1, A2, C1, C2 for a given p occurs in the method [`base_case`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L86-L93).
+
+A1, A2, C1, and C2 get calculated relative to both `lower_bin` and `upper_bin` by calling `base_case` where `_bin = lower_bin` and then `_bin = upper_bin`. For example, `A1_l` is the lower end of the range associated with the bin containing `p_lower` (`lower_bin`).  `A1_u` is the lower end of the range associated with the bin containing `p_upper` (`upper_bin`). In general, if `lower_bin` = `upper_bin`, `A1_l = A1_u`, etc.
 
 
 
