@@ -26,7 +26,12 @@ Similarly, if `bottom_coding` is True, medians falling within the top bin are se
 
 ## MOE calculation
 
-Margins of errors for medians are estimated by calculating a confidence interval around a 50% proportion estimate. First, the `Median` class calculates the standard error of a 50% proportion ([`se_50`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L11-L12)), as `(Design Factor) * ((93/7 * Base) * 2500)) ^ .5`, where the Base is the sum of frequencies in all bins. This standard error is added to and subtracted from 50, creating a 1SE interval around a 50% estimate (with boundaries `p_lower` and `p_upper`). 
+Margins of errors for medians are estimated by calculating a confidence interval around a 50% proportion estimate. First, the `Median` class calculates the standard error of a 50% proportion ([`se_50`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L11-L12)) as:
+```
+(Design Factor) * ((93/7 * Base) * 2500)) ^ .5
+```
+where the Base is the sum of frequencies in all bins. 
+This standard error is added to and subtracted from 50, creating a 1SE interval around a 50% estimate (with boundaries [`p_lower`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L13) and [`p_upper`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L14)). 
 
 
 
