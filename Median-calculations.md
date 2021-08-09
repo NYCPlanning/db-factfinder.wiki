@@ -33,6 +33,8 @@ Margins of errors for medians are estimated by calculating a confidence interval
 where the Base is the sum of frequencies in all bins. 
 This standard error is added to and subtracted from 50, creating a 1SE interval around a 50% estimate (with boundaries [`p_lower`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L13) and [`p_upper`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L14)). 
 
+Then, `p_lower` and `p_upper` are compared to a cumulative percent distribution, [`cumm_dist`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L15), to determine which bins contain the confidence interval boundaries. These bins are saved as [`lower_bin`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L16-L19) and [`upper_bin`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L20-L23).
+
 
 
 
