@@ -26,6 +26,7 @@ Similarly, if `bottom_coding` is True, medians falling within the top bin are se
 
 ## MOE calculation
 
+### Calculating confidence interval around a 50% proportion
 Margins of errors for medians are estimated by calculating a confidence interval around a 50% proportion estimate. First, the `Median` class calculates the standard error of a 50% proportion ([`se_50`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L11-L12)) as:
 ```
 (Design Factor) * ((93/7 * Base) * 2500)) ^ .5
@@ -33,9 +34,11 @@ Margins of errors for medians are estimated by calculating a confidence interval
 where the Base is the sum of frequencies in all bins. 
 This standard error is added to and subtracted from 50, creating a 1SE interval around a 50% estimate (with boundaries [`p_lower`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L13) and [`p_upper`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L14)). 
 
-Then, `p_lower` and `p_upper` are compared to a cumulative percent distribution, [`cumm_dist`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L15), to determine which bins contain the confidence interval boundaries. These bins are saved as [`lower_bin`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L16-L19) and [`upper_bin`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L20-L23).
 
-From here, `lower_bin`, `upper_bin`, and the ranges are used to calculate the following 4 values:
+### Comparing confidence interval boundaries to the cumulative distribution
+Then, `p_lower` and `p_upper` are compared to a cumulative percent distribution, [`cumm_dist`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L15), to determine which bins contain the boundaries for a 1SE interval around a 50% proportion.. These bins are saved as [`lower_bin`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L16-L19) and [`upper_bin`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L20-L23).
+
+For both `lower_bin` and `upper_bin`, the next step is to get the following values using the cumulative percent distribution of all input bins:
 - A1: The lower end of the range associated with the bin
 - A2: The lower end of the range associated with the next highest bin
 - C1: The cumulative percentage of units strictly less than A1 (all units accounted for by bins up to the one containing the boundary)
@@ -43,10 +46,32 @@ From here, `lower_bin`, `upper_bin`, and the ranges are used to calculate the fo
 
 Calculation of A1, A2, C1, C2 for a given p occurs in the method [`base_case`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L86-L93).
 
-A1, A2, C1, and C2 get calculated relative to both `lower_bin` and `upper_bin` by calling `base_case` where `_bin = lower_bin` and then `_bin = upper_bin`. For example, `A1_l` is the lower end of the range associated with the bin containing `p_lower` (`lower_bin`).  `A1_u` is the lower end of the range associated with the bin containing `p_upper` (`upper_bin`). In general, if `lower_bin` = `upper_bin`, `A1_l = A1_u`, etc.
+A1, A2, C1, and C2 get calculated relative to both `lower_bin` and `upper_bin` by calling `base_case` where `_bin = lower_bin` and then `_bin = upper_bin`. These calls happen in [`lower_bound`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L98) and [`upper_bound`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L124) methods, respectively. 
 
 
+There are several exceptions in which A1, A2, C1, and C2 do not follow the base case. To account for exceptions, the methods [`lower_bound`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L98) and [`upper_bound`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L124) subsequently modify the base case results according to the following:
+- [`lower_bin` is in the bottom bin](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L100-L103): C1 of the `lower_bin` is 0, and C2 of the lower bin is the percent of units in the lowest bin.
+- [`lower_bin` is the first bin with any units](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L105-L109): A1 of the `lower_bin` is 0, A2 of `lower_bin` is the lower boundary of the second bin
+- [`upper_bin` is the top bin](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L126-L129): A1 of `upper_bin` and A2 of `upper_bin` are both the lower boundary of the top bin
+- [`upper_bin` and `lower_bin` are both in the first bin with any units](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L131-L134): A1 of `upper_bin` is 0, A2 of `upper_bin` is the lower boundary of the second bin
 
+### Calculate a confidence interval around the median
+Once A1, A2, C1, and C2 are set, the method [`get_bound`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L80-L84) converts these values into a boundary for the confidence interval around the median.
+
+
+### Use the confidence interval to calculate the median MOE
+
+The median MOE is calculated from the median confidence interval determined above. This occurs in the [`median_moe` class property](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L156).
+
+```
+MOE of the median = (Width of CI around the median) * 1.645 / 2
+```
+
+In the following exceptions, the median MOE is set to NULL:
+- [The median is in the top bin](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L147-L148)
+- [There are no units in any bin](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L149-L150)
+- [The SE of 50% is greater than 50, meaning p_lower is negative](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L151-L152)
+- [`lower_bin` is the top bin](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L153-L154)
 
 
 
