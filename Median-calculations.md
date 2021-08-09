@@ -63,12 +63,18 @@ Once A1, A2, C1, and C2 are set, the method [`get_bound`](https://github.com/NYC
 CI boundary = (p - C1) * (A2 - A1) / (C2 - C1) + A1
 ```
 
-This equation is similar to the linear interpolation used in estimate calculation, but uses percent cumulative distributions rather than count cumulative distributions.
+This equation is similar to the linear interpolation used in estimate calculation, but uses percent cumulative distributions rather than count cumulative distributions. In estimate calculation, we determined where within a given bin an estimate lies, assuming that all frequencies within that bin are uniformly distributed between the highest and lowest values of the bin. If the median was in the bin 1000 to 1499, which contained 45 units, we assumed that these 45 units were evenly distributed between 1000 and 1499.
 
-- **(p-C1)**: The difference between the 1SE boundary for the 50% proportion and the percent of units accounted for by all bins below the one containing this boundary
+Estimating where within a bin the boundary for a median confidence interval lies is similar. We first identified which bin contains percent 1SE away from 50%. From here, we assume that the cumulative percentage of units contained within that bin is evenly distributed between its two extremes, i.e. if the bin 1000 to 1499 contains accounts for 30% to 40% of the cumulative units, we assume that those 10% of total units are evenly distributed between 1000 and 1499.
+
+The various components of the CI boundary calculation are:
+
+- **(p - C1)**: The difference between the 1SE boundary for the 50% proportion and the percent of units accounted for by all bins below the one containing this boundary
 - **(A2 - A1)**: The width of the bin containing the 1SE boundary for the 50% proportion CI
 - **(C2 - C1)**: The percent of units accounted for by bin containing boundary for 50% proportion CI
 - **(A1)**: The lowest value of the bin containing the 1SE boundary for the 50% proportion
+
+This formula is used to calculate both the upper and lower boundaries of the confidence interval. When calculating the lower boundary of the median confidence interval, p refers to p_lower, and A1, A2, C1, C2 are all in reference to p_lower. Similarly, when calculating the upper boundary of the median confidence interval, p refers to p_upper.
 
 ### Use the confidence interval to calculate the median MOE
 
