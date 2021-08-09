@@ -35,6 +35,15 @@ This standard error is added to and subtracted from 50, creating a 1SE interval 
 
 Then, `p_lower` and `p_upper` are compared to a cumulative percent distribution, [`cumm_dist`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L15), to determine which bins contain the confidence interval boundaries. These bins are saved as [`lower_bin`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L16-L19) and [`upper_bin`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L20-L23).
 
+From here, `lower_bin`, `upper_bin`, and the ranges are used to calculate the following 4 values:
+- A1: The lower end of the range associated with the bin
+- A2: The lower end of the range associated with the next highest bin
+- C1: The cumulative percentage of units strictly less than A1 (all units accounted for by bins up to the one containing the boundary)
+- C2: The cumulative percentage of units strictly less than A2 (all units accounted for by bins up to and including the one containing the boundary)
+
+A1, A2, C1, and C2 get calculated relative to both `lower_bin` and `upper_bin`. For example, `A1_l` is the lower end of the range associated with the bin containing `p_lower` -- `lower_bin`.  `A1_u` is the lower end of the range associated with the bin containing `p_upper` -- `upper_bin`. In general, if `lower_bin` = `upper_bin`, `A1_l = A1_u`, etc.
+
+
 
 
 
