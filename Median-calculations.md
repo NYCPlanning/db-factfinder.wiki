@@ -21,6 +21,9 @@ Median = (Lower boundary of the median-containing bin)
 
 Some medians undergo top- or bottom-coding, as described in the top_coding and bottom_coding sections of the median [metadata](https://github.com/NYCPlanning/db-factfinder/wiki/Metadata#median-metadata).
 
+If `top_coding` is True, medians falling within the bottom bin are set to the upper bound of the bottom bin. For example, if a geography's median household income is between 0 and 9999 based on the calculations described in the previous section, the median gets set to 9999.
+Similarly, if `bottom_coding` is True, medians falling within the top bin are set to the lower bound of the top bin. For example, if a geography's median household income is above 200000 based on the calculations described in the previous section, the median gets set to 200000.
+
 ## MOE calculation
 
 
