@@ -61,10 +61,14 @@ Once A1, A2, C1, and C2 are set, the method [`get_bound`](https://github.com/NYC
 
 ```
 CI boundary = (p - C1) * (A2 - A1) / (C2 - C1) + A1
-    = ((Boundary for 50% proportion CI) - (Cumulative % of units less than the bin containing boundary for 50% proportion CI)) 
-    * (Width of bin containing boundary for 50% proportion CI) 
-    / (Percent of units accounted for by bin containing boundary for 50% proportion CI) + (Lower boundary of bin containing 50% proportion CI boundary)
 ```
+
+This equation is similar to the linear interpolation used in estimate calculation, but uses percent cumulative distributions rather than count cumulative distributions.
+
+**(p-C1)**: The difference between the 1SE boundary for the 50% proportion and the percent of units accounted for by all bins below the one containing this boundary
+**(A2 - A1)**: The width of the bin containing the 1SE boundary for the 50% proportion CI
+**(C2 - C1)**: The percent of units accounted for by bin containing boundary for 50% proportion CI
+**(A1)**: The lowest value of the bin containing the 1SE boundary for the 50% proportion
 
 ### Use the confidence interval to calculate the median MOE
 
