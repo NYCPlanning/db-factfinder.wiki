@@ -55,9 +55,16 @@ There are several exceptions in which A1, A2, C1, and C2 do not follow the base 
 - [`upper_bin` is the top bin](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L126-L129): A1 of `upper_bin` and A2 of `upper_bin` are both the lower boundary of the top bin
 - [`upper_bin` and `lower_bin` are both in the first bin with any units](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L131-L134): A1 of `upper_bin` is 0, A2 of `upper_bin` is the lower boundary of the second bin
 
+
 ### Calculate a confidence interval around the median
 Once A1, A2, C1, and C2 are set, the method [`get_bound`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L80-L84) converts these values into a boundary for the confidence interval around the median.
 
+```
+CI boundary = (p - C1) * (A2 - A1) / (C2 - C1) + A1
+    = ((Boundary for 50% proportion CI) - (Cumulative % of units less than the bin containing boundary for 50% proportion CI)) 
+    * (Width of bin containing boundary for 50% proportion CI) 
+    / (Percent of units accounted for by bin containing boundary for 50% proportion CI) + (Lower boundary of bin containing 50% proportion CI boundary)
+```
 
 ### Use the confidence interval to calculate the median MOE
 
