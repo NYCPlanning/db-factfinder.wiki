@@ -4,7 +4,7 @@ Methods for calculating the median estimate and MOE for a given geography are in
 
 ## Estimate calculation
 
-Median estimates are calculated from count estimates of binned data. ~~~might want to define BIN data beyond the example~~~ For example, median age estimates are calculated from counts estimates of various age groups (0-4, 5-9, etc.). Calculating median estimates from binned data occurs in the [`median` method](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L29-L64) of the `Median` class. This method calculates the median estimate by:
+Median estimates are calculated from count estimates of binned data. ~~~might want to define BIN data beyond the example~~~ For example, median age estimates are calculated from counts estimates of various age groups (0-4, 5-9, etc.). Calculating median estimates from binned data occurs in the [`median` method](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L29-L64) of the `Median` class. This method ~~~for clarity should "This method" be replaced with "`Median` class method"?~~~ calculates the median estimate by:
 
 1) Calculating the sum of all counts (N) within all input bins
 2) Using the cumulative distribution of counts within bins, identifies which bin contains N/2
@@ -15,7 +15,9 @@ Median estimates are calculated from count estimates of binned data. ~~~might wa
 Median = (Lower boundary of the median-containing bin) 
           + (N/2 - (Number of units accounted for by bins below median-containing bin)) 
             * (Difference between lower and upper boundaries of the median-containing group) / (Number of counts within the median-containing group)
+
 ```
+~~~ I think giving an example to demonstrate linear interpolation would be helpful ~~~
 
 ## Top and bottom coding
 
@@ -31,12 +33,12 @@ Margins of errors for medians are estimated by calculating a confidence interval
 ```
 (Design Factor) * ((93/7 * Base) * 2500)) ^ .5
 ```
-where the Base is the sum of frequencies in all bins. 
+where the Base is the sum of frequencies in all bins. ~~~Should you define Design Factor?~~~
 This standard error is added to and subtracted from 50, creating a 1SE interval around a 50% estimate (with boundaries [`p_lower`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L13) and [`p_upper`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L14)). 
 
 
 ### Comparing confidence interval boundaries to the cumulative distribution
-Then, `p_lower` and `p_upper` are compared to a cumulative percent distribution, [`cumm_dist`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L15), to determine which bins contain the boundaries for a 1SE interval around a 50% proportion.. These bins are saved as [`lower_bin`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L16-L19) and [`upper_bin`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L20-L23).
+Then, `p_lower` and `p_upper` are compared to a cumulative percent distribution, [`cumm_dist`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L15), to determine which bins contain the boundaries for a 1SE interval around a 50% proportion. These bins are saved as [`lower_bin`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L16-L19) and [`upper_bin`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L20-L23).
 
 For both `lower_bin` and `upper_bin`, the next step is to get the following values using the cumulative percent distribution of all input bins:
 - A1: The lower end of the range associated with the bin
