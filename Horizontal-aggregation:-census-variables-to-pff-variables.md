@@ -9,6 +9,8 @@ In order to calculate estimates and margins of error for pff variables, input ce
 | tract 1 | 10 | 1 | 20 | 2 |
 | tract 2 | 30 | 3 | 40 | 4 |
 
+> It's not clear you're going to refer to this example in later sections.  I was expecting you to walk through it now.
+
 Horizontal aggregation (excluding aggregations described in the "Exceptions" section below) happens in the [`aggregate_horizontal`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/calculate.py#L89-L104) method of the `Calculate` class.
 
 ### Calculating estimates of sums
@@ -20,6 +22,8 @@ Several population factfinder variables are sums of more granular, mutually excl
 | tract 1 | 10 + 20  = 30 |
 | tract 2 | 30 + 40  = 70 |
 
+> maybe spell out what variables from the example table you're summing (i.e. 'Input Estimate 1 + 'Input Estimate 2'
+
 ### Calculating MOEs of sums
 
 Because input variables are (presumably) independent, the margin of error for aggregations are a simple root sum-of-squares of input margins of error.
@@ -29,6 +33,7 @@ Because input variables are (presumably) independent, the margin of error for ag
 | tract 1 | sqrt(1^2 + 2^2) = sqrt(5) |
 | tract 2 | sqrt(3^2 + 4^2)  = sqrt(25) |
 
+> same comment as above.  Also, "presumably" are there cases when variables aren't independent.  Might be nice to explain so that knowledge is shared
 
 ## Exceptions
 
@@ -49,6 +54,7 @@ PFF variables that are non-sum, non-median combinations of census variables are 
 - `wrkrnothm`
 
 Estimate and MOE calculation for special variables occurs in the method [`calculate_e_m_special`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/calculate.py#L179-L191) of the `Calculate` class. After downloading the estimates and MOEs of necessary input variables, this function then calls one of the pff variable-specific functions in [`special.py`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/calculate.py#L179-L191) to combine inputs.
+> would more documentation elaborating on special variables be useful, like you did with Medians? 
 
 ### Medians
 
