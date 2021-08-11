@@ -5,8 +5,12 @@ Methods for calculating the median estimate and MOE for a given geography are in
 ## Estimate calculation
 
 Median estimates are calculated from count estimates of binned data. 
-> might want to define BIN data beyond the example 
-For example, median age estimates are calculated from counts estimates of various age groups (0-4, 5-9, etc.). Calculating median estimates from binned data occurs in the [`median` method](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L29-L64) of the `Median` class. This method ~~~for clarity should "This method" be replaced with "`Median` class method"?~~~ calculates the median estimate by:
+> might want to define binned data beyond the example 
+
+For example, median age estimates are calculated from counts estimates of various age groups (0-4, 5-9, etc.). Calculating median estimates from binned data occurs in the [`median` method](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L29-L64) of the `Median` class. This method
+> for clarity should "This method" be replaced with "`Median` class method"?
+
+calculates the median estimate by:
 
 1) Calculating the sum of all counts (N) within all input bins
 2) Using the cumulative distribution of counts within bins, identifies which bin contains N/2
@@ -19,7 +23,8 @@ Median = (Lower boundary of the median-containing bin)
             * (Difference between lower and upper boundaries of the median-containing group) / (Number of counts within the median-containing group)
 
 ```
-~~~ I think giving an example to demonstrate linear interpolation would be helpful ~~~
+
+> I think giving an example to demonstrate linear interpolation would be helpful
 
 ## Top and bottom coding
 
@@ -35,7 +40,9 @@ Margins of errors for medians are estimated by calculating a confidence interval
 ```
 (Design Factor) * ((93/7 * Base) * 2500)) ^ .5
 ```
-where the Base is the sum of frequencies in all bins. ~~~Should you define Design Factor?~~~
+where the Base is the sum of frequencies in all bins.
+> Should you define Design Factor?
+
 This standard error is added to and subtracted from 50, creating a 1SE interval around a 50% estimate (with boundaries [`p_lower`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L13) and [`p_upper`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L14)). 
 
 
@@ -69,6 +76,8 @@ CI boundary = (p - C1) * (A2 - A1) / (C2 - C1) + A1
 
 This equation is similar to the linear interpolation used in estimate calculation, but uses percent cumulative distributions rather than count cumulative distributions. In estimate calculation, we determined where within a given bin an estimate lies, assuming that all frequencies within that bin are uniformly distributed between the highest and lowest values of the bin. If the median was in the bin 1000 to 1499, which contained 45 units, we assumed that these 45 units were evenly distributed between 1000 and 1499.
 
+> It may help describing what a percent cumulative distributions is in the paragraph above.  
+
 Estimating where within a bin the boundary for a median confidence interval lies is similar. We first identified which bin contains percent 1SE away from 50%. From here, we assume that the cumulative percentage of units contained within that bin is evenly distributed between its two extremes, i.e. if the bin 1000 to 1499 contains accounts for 30% to 40% of the cumulative units, we assume that those 10% of total units are evenly distributed between 1000 and 1499.
 
 The various components of the CI boundary calculation are:
@@ -79,6 +88,7 @@ The various components of the CI boundary calculation are:
 - **(A1)**: The lowest value of the bin containing the 1SE boundary for the 50% proportion
 
 This formula is used to calculate both the upper and lower boundaries of the confidence interval. When calculating the lower boundary of the median confidence interval, p refers to p_lower, and A1, A2, C1, C2 are all in reference to p_lower. Similarly, when calculating the upper boundary of the median confidence interval, p refers to p_upper.
+> "This formula" - are you referring to the formula below?
 
 ### Use the confidence interval to calculate the median MOE
 
@@ -94,7 +104,4 @@ In the following exceptions, the median MOE is set to NULL:
 - [The SE of 50% is greater than 50, meaning p_lower is negative](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L151-L152)
 - [`lower_bin` is the top bin](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L153-L154)
 
-
-
-
-
+> "There are no units in any bin" should units be values?  I'm thinking about housing units
