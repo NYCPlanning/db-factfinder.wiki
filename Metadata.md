@@ -34,7 +34,8 @@ Metadata for a given factfinder variable are structured as follows
 
 **base_variable**: The pff_variable name of the associated base variable. This is the denominator when calculating percent estimates and percent MOEs
 
-**census_variable**: A list containing all input census variables for a given factfinder variable. These are listed without an "E" or "M" suffix
+**census_variable**: A list containing all input census variables for a given factfinder variable. These are listed without an "E" or "M" suffix.
+> no clear how the comment "These are listed without an "E" or "M" suffix" is relevant
 
 **domain**: Used for filtering of final outputs. For variables used in Population FactFinder, these are "housing", "demographic", "economic", or "social". For variables used only in the Community Profiles datasets, the domain is "community_profiles".
 
@@ -87,3 +88,5 @@ Other methods include:
 ## Variable class
 
 The [`Variable` class](https://github.com/NYCPlanning/db-factfinder/blob/66094c6178ab42392552096539c1ba9065450953/factfinder/metadata.py#L6-L41) reads and parses the metadata files with reference to a particular pff_variable. The [`census_variables`](https://github.com/NYCPlanning/db-factfinder/blob/66094c6178ab42392552096539c1ba9065450953/factfinder/metadata.py#L17-L29) method returns the census variable names associated with estimate (E), margin of error (M), percent estimate (PE), and percent margin of error (PM) of a given pff_variable. The [`create_census_variables`](https://github.com/NYCPlanning/db-factfinder/blob/66094c6178ab42392552096539c1ba9065450953/factfinder/metadata.py#L31-L41) method splits a given a list of partial census variable names (i.e. ["B01001_044", "B01001_045"]) into a tuple of estimate and MOE census variable names (i.e. ["B01001_044E", "B01001_045E"], ["B01001_044M", "B01001_045M"]). Other `Variable` properties include the domain of the variable (i.e. "economic"), the base_variable (the name of the pff_variable serving as a denominator when calculating percent and percent MOE, where applicable), the number of decimal places to retain in the final rounded estimate and margin of error, and the category assigned to a variable by Labs' front-end application.
+
+> I think this document does a good job describe what each of the components are, but info on how to edit and maintain the metadata is missing
