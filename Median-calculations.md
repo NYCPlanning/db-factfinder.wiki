@@ -6,7 +6,7 @@ Methods for calculating the median estimate and MOE for a given geography are in
 
 Median estimates are calculated from count estimates of binned data. For example, median household income estimates are calculated from estimated counts of households with incomes in various ranges (under 10k, 10-14k, 15-19k, etc.). 
 
-Below is an example of tract-level input variable estimates:
+Below is an example of tract-level input variable estimates for median household income:
 
 Input variable (range) | Estimate of units in range
 -- | --
