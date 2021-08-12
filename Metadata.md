@@ -67,7 +67,13 @@ Variables that are medians have additional metadata, as follows.
             ]
         }
 ```
-**design_factor**: [design factors](https://census.gov/content/dam/Census/library/publications/2010/acs/Chapter_12_RevisedDec2010.pdf)
+**design_factor**: [design factor](https://census.gov/content/dam/Census/library/publications/2010/acs/Chapter_12_RevisedDec2010.pdf) values that account for the fact that the ACS does not use a simple random sample. These values are a ratio of observed standard errors for a variable to the standard errors that would be obtained from a simple random sample of the same size, and come from the Census Bureau.
+
+**top_coding:** if True, medians falling within the bottom bin are set to the upper bound of the bottom bin. For example, if a geography's median age income is between 0 and 4.999 based on the example above, the median gets set to 4.999.
+
+**bottom_coding:** if True, medians falling within the top bin are set to the lower bound of the top bin. For example, if a geography's median age income is between 85 and 115 based on the example above, the median gets set to 85.
+
+**ranges:** The upper and lower values associated with each input pff_variable, where the inputs are counts of either people or households with a characteristic falling in a particular range
 
 
 ## Metadata class
