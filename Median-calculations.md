@@ -4,10 +4,12 @@ Methods for calculating the median estimate and MOE for a given geography are in
 
 ## Estimate calculation
 
-Median estimates are calculated from count estimates of binned data. 
-> might want to define binned data beyond the example 
+Median estimates are calculated from count estimates of binned data. For example, median household income estimates are calculated from estimated counts of households with incomes in various ranges (under 10k, 10-14k, 15-19k, etc.). 
+census_geoid|mdhhiu10|mdhhi10t14|mdhhi15t19|mdhhi20t24|mdhhi25t29|mdhhi30t34|mdhhi35t39|mdhhi40t44|mdhhi45t49|mdhhi50t59|mdhhi60t74|mdhhi75t99|mdhi100t124|mdhi125t149|mdhi150t199|mdhhi200pl
+--|--|--|--|--|--|--|--|--|--|--|--|--|--|--|--|--																
+36005043501|	20.0 | 0.0|	12.0|	9.0|	0.0|	0.0|	0.0|	0.0|	0.0|	0.0|	0.0|	0.0|	0.0|	0.0|	0.0 | 0.0|
 
-For example, median age estimates are calculated from counts estimates of various age groups (0-4, 5-9, etc.). Calculating median estimates from binned data occurs in the [`median` method](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L29-L64) of the `Median` class. This method
+Calculating median estimates from binned data occurs in the [`median` method](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L29-L64) of the `Median` class. This method
 > for clarity should "This method" be replaced with "`Median` class method"?
 
 calculates the median estimate by:
