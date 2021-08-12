@@ -86,8 +86,7 @@ The various components of the CI boundary calculation are:
 - **(C2 - C1)**: The percent of units accounted for by bin containing boundary for 50% proportion CI
 - **(A1)**: The lowest value of the bin containing the 1SE boundary for the 50% proportion
 
-This formula is used to calculate both the upper and lower boundaries of the confidence interval. When calculating the lower boundary of the median confidence interval, p refers to p_lower, and A1, A2, C1, C2 are all in reference to p_lower. Similarly, when calculating the upper boundary of the median confidence interval, p refers to p_upper.
-> "This formula" - are you referring to the formula below?
+The method `get_bound` is used to calculate both the upper and lower boundaries of the confidence interval. When calculating the lower boundary of the median confidence interval, p refers to p_lower, and A1, A2, C1, C2 are all in reference to p_lower. Similarly, when calculating the upper boundary of the median confidence interval, p refers to p_upper.
 
 ### Use the confidence interval to calculate the median MOE
 
