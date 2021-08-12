@@ -10,6 +10,8 @@ In the most basic case, calculating the percent and percent MOE occur by first [
 
 ## Combining `pff_variable` and `base_variable` results to calculate `p` and `z`
 
+
+
 ## Exceptions to calculating base estimate and MOE
 
 **Profile-only variables:** There are several variables where percent and percent MOE are available directly from the Census API. The Census Bureau variable documentation and table column headers indicate these with suffixes "PE" and "PM". If available, we do not calculate the base estimate and MOE, and instead pull estimate, MOE, percent estimate, and percent MOE from the API directly using [`calculate_e_m_p_z`](https://github.com/NYCPlanning/db-factfinder/blob/41a7f2f9283de40e367f0332704d74a69c1cfd5a/factfinder/calculate.py#L109-L129). This is only possible for census geography types (i.e. non-aggregated geography types), and for variables from the DP-prefixed profile tables. The variables that have percent and percent MOEs available directly from the Census API are listed in the [`profile_only_variables`](https://github.com/NYCPlanning/db-factfinder/blob/dev/factfinder/metadata.py#L85-L94) property of the Metadata class. There are 10 DP-prefixed profile variables that do not have percent estimates and MOEs available, which are listed in the [`profile_only_exceptions`](https://github.com/NYCPlanning/db-factfinder/blob/41a7f2f9283de40e367f0332704d74a69c1cfd5a/factfinder/metadata.py#L50-L61) property of the Metadata class. For aggregated geography types, the percent and percent MOE are calculated using a base variable as described above.
