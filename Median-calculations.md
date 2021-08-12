@@ -5,9 +5,51 @@ Methods for calculating the median estimate and MOE for a given geography are in
 ## Estimate calculation
 
 Median estimates are calculated from count estimates of binned data. For example, median household income estimates are calculated from estimated counts of households with incomes in various ranges (under 10k, 10-14k, 15-19k, etc.). 
+
+Below is an example of tract-level input variable estimates:
 census_geoid|mdhhiu10|mdhhi10t14|mdhhi15t19|mdhhi20t24|mdhhi25t29|mdhhi30t34|mdhhi35t39|mdhhi40t44|mdhhi45t49|mdhhi50t59|mdhhi60t74|mdhhi75t99|mdhi100t124|mdhi125t149|mdhi150t199|mdhhi200pl
 --|--|--|--|--|--|--|--|--|--|--|--|--|--|--|--|--																
 36005043501|	20.0 | 0.0|	12.0|	9.0|	0.0|	0.0|	0.0|	0.0|	0.0|	0.0|	0.0|	0.0|	0.0|	0.0|	0.0 | 0.0|
+
+This, in turn, corresponds with a cumulative count distribution of:
+Input variable (range) | Cumulative count of units
+-- | --
+mdhhiu10 (0 to 9999)| 20.0
+mdhhi10t14 (10000 to 14999)| 20.0
+mdhhi15t19 (15000 to 19999)| 32.0
+mdhhi20t24 (20000 to 24999)| 41.0
+mdhhi25t29 (25000 to 29999)| 41.0
+mdhhi30t34 (30000 to 34999)| 41.0
+mdhhi35t39 (35000 to 39999)| 41.0
+mdhhi40t44 (40000 to 44999)| 41.0
+mdhhi45t49 (45000 to 49999)| 41.0
+mdhhi50t59 (50000 to 59999)| 41.0
+mdhhi60t74 (60000 to 74999)| 41.0
+mdhhi75t99 (75000 to 99999)| 41.0
+mdhi100t124 (100000 to 124999)| 41.0
+mdhi125t149 (125000 to 149999)| 41.0
+mdhi150t199 (150000 to 199999)| 41.0
+mdhhi200pl (200000 to 9999999)| 41.0
+
+And a a cumulative percent distribution of:
+Input variable (range) | Cumulative percent of units
+-- | --
+mdhhiu10 (0 to 9999) | 48.78048780487805
+mdhhi10t14 (10000 to 14999)| 48.78048780487805
+mdhhi15t19 (15000 to 19999)| 78.04878048780488
+mdhhi20t24 (20000 to 24999)| 100.0
+mdhhi25t29 (25000 to 29999)| 100.0
+mdhhi30t34 (30000 to 34999)| 100.0
+mdhhi35t39 (35000 to 39999)| 100.0
+mdhhi40t44 (40000 to 44999)| 100.0
+mdhhi45t49 (45000 to 49999)| 100.0
+mdhhi50t59 (50000 to 59999)| 100.0
+mdhhi60t74 (60000 to 74999)| 100.0
+mdhhi75t99 (75000 to 99999)| 100.0
+mdhi100t124 (100000 to 124999)| 100.0
+mdhi125t149 (125000 to 149999)| 100.0
+mdhi150t199 (150000 to 199999)| 100.0
+mdhhi200pl (200000 to 9999999)| 100.0
 
 Calculating median estimates from binned data occurs in the [`median` method](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L29-L64) of the `Median` class. This method
 > for clarity should "This method" be replaced with "`Median` class method"?
