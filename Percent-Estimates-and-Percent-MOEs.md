@@ -22,7 +22,16 @@ The percent MOE is calculated using [`get_z`](https://github.com/NYCPlanning/db-
 ```
 If the PFF percent estimate is 0 or 100, percent MOE is NULL
 If the base variable estimate is 0, percent MOE is NULL
-... {Documentation in progress}
+Otherwise,
+    Percent MOE = (Square root of 
+                      (Squared PFF MOE - Squared (PFF estimate * Base MOE / Base Estimate))
+                  ) / Base Estimate * 100
+
+In cases where the value under the square root is negative, the ratio MOE formula is used instead:
+    Percent MOE = (Square root of 
+                      (Squared PFF MOE + Squared (PFF estimate * Base MOE / Base Estimate))
+                  ) / Base Estimate * 100
+
 ```
 ## Exceptions to calculating base estimate and MOE
 
