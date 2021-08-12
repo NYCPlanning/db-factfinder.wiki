@@ -34,8 +34,7 @@ Metadata for a given factfinder variable are structured as follows
 
 **base_variable**: The pff_variable name of the associated base variable. This is the denominator when calculating percent estimates and percent MOEs
 
-**census_variable**: A list containing all input census variables for a given factfinder variable. These are listed without an "E" or "M" suffix.
-> no clear how the comment "These are listed without an "E" or "M" suffix" is relevant
+**census_variable**: A list containing all input census variables for a given factfinder variable. These are listed without an "E" or "M" suffix (these suffixes are included in the Census API variable documentation and column headings of downloaded ACS data).
 
 **domain**: Used for filtering of final outputs. For variables used in Population FactFinder, these are "housing", "demographic", "economic", or "social". For variables used only in the Community Profiles datasets, the domain is "community_profiles".
 
