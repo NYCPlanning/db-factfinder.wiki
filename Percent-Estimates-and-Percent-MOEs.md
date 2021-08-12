@@ -18,7 +18,7 @@ Once merged, the percent estimate is calculated using [`get_p`](https://github.c
 ```
 Percent MOE = (Estimate of PFF variable) / (Estimate of Base Variable) if (Estimate of Base Variable) is not NULL
 ```
-The percent MOE is calculated using [`get_z`](https://github.com/NYCPlanning/db-factfinder/blob/41a7f2f9283de40e367f0332704d74a69c1cfd5a/factfinder/utils.py#L38-L48), which is based on the methodology outlined in the Census Bureau's [guidance on calculating MOEs of derived estimates](https://www.census.gov/content/dam/Census/library/publications/2018/acs/acs_general_handbook_2018_ch08.pdf)
+The percent MOE is calculated using [`get_z`](https://github.com/NYCPlanning/db-factfinder/blob/41a7f2f9283de40e367f0332704d74a69c1cfd5a/factfinder/utils.py#L38-L48), which is based on the methodology outlined in the Census Bureau's [guidance on calculating MOEs of derived estimates](https://www.census.gov/content/dam/Census/library/publications/2018/acs/acs_general_handbook_2018_ch08.pdf).
 ```
 If the PFF percent estimate is 0 or 100, percent MOE is NULL
 If the base variable estimate is 0, percent MOE is NULL
