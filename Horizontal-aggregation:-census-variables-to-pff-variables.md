@@ -2,7 +2,7 @@
 
 ## Sums of census variables
 
-In order to calculate estimates and margins of error for pff variables, input census variables undergo up to two forms of aggregation. We describe these as "horizontal" and "vertical" aggregation, referring to summing tables over either columns or rows. For example, refer to the simplified example below. The two input variables represent data as downloaded from the Census API. If the PFF Variable = Input Estimate 1 + Input Estimate 2, the estimate columns need to be combined to derive the PFF variable estimate, and MOE columns need to be combined to derive the PFF MOE. Each of these steps are described in the following sections.
+In order to calculate estimates and margins of error for pff variables, input census variables undergo up to two forms of aggregation. We describe these as "horizontal" and "vertical" aggregation, referring to summing tables over either columns or rows. For example, refer to the simplified example below. The two input variables represent data as downloaded from the Census API. If `PFF Variable = Input 1 + Input 2`, the estimate columns need to be combined to derive the PFF variable estimate, and MOE columns need to be combined to derive the PFF MOE. Each of these steps are described in the following sections.
 
 | geoid | Input Estimate 1 | Input MOE 1 | Input Estimate 2 | Input MOE 2 |
 | ----- | ---------------- | -- | ---------------- | -- |
