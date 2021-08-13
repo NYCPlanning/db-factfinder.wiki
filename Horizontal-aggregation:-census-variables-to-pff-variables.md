@@ -2,14 +2,13 @@
 
 ## Sums of census variables
 
-In order to calculate estimates and margins of error for pff variables, input census variables undergo up to two forms of aggregation. We describe these as "horizontal" and "vertical" aggregation, referring to summing tables over either columns or rows. For example, refer to the simplified example below. 
+In order to calculate estimates and margins of error for pff variables, input census variables undergo up to two forms of aggregation. We describe these as "horizontal" and "vertical" aggregation, referring to summing tables over either columns or rows. For example, refer to the simplified example below. The two input variables represent data as downloaded from the Census API. If the PFF Variable = Input Estimate 1 + Input Estimate 2, the estimate columns need to be combined to derive the PFF variable estimate, and MOE columns need to be combined to derive the PFF MOE. Each of these steps are described in the following sections.
 
 | geoid | Input Estimate 1 | Input MOE 1 | Input Estimate 2 | Input MOE 2 |
 | ----- | ---------------- | -- | ---------------- | -- |
 | tract 1 | 10 | 1 | 20 | 2 |
 | tract 2 | 30 | 3 | 40 | 4 |
 
-> It's not clear you're going to refer to this example in later sections.  I was expecting you to walk through it now.
 
 Horizontal aggregation (excluding aggregations described in the "Exceptions" section below) happens in the [`aggregate_horizontal`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/calculate.py#L89-L104) method of the `Calculate` class.
 
