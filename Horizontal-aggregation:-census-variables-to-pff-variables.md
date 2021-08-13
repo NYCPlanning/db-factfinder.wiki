@@ -26,7 +26,7 @@ In general, `PFF variable estimate (for a row) = Sum of Input Estimates (for tha
 
 ### Calculating MOEs of sums
 
-Because input variables are (presumably) independent, the margin of error for aggregations are a simple root sum-of-squares of input margins of error.
+The margin of error for aggregations are a simple root sum-of-squares of input margins of error. This is based on an assumption that input variables are independent.
 
 | geoid | PFF Variable MOE | 
 | ----- | ---------------- |
@@ -35,7 +35,6 @@ Because input variables are (presumably) independent, the margin of error for ag
 
 In general, `PFF variable MOE (for a row) = Square root of the sum of squared input MOEs (for that row)`
 
-> same comment as above.  Also, "presumably" are there cases when variables aren't independent.  Might be nice to explain so that knowledge is shared
 
 ## Exceptions
 
