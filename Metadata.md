@@ -26,7 +26,7 @@ Metadata for a given factfinder variable are structured as follows
     ],
     "domain": "community_profiles",
     "rounding": 0,
-    "source": ""
+    "category": "Language Spoken at Home"
   }
 ```
 
