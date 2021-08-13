@@ -21,7 +21,8 @@ Several population factfinder variables are sums of more granular, mutually excl
 | tract 1 | 10 + 20  = 30 |
 | tract 2 | 30 + 40  = 70 |
 
-> maybe spell out what variables from the example table you're summing (i.e. 'Input Estimate 1 + 'Input Estimate 2'
+In general, `PFF variable estimate (for a row) = Sum of Input Estimates (for that row)`
+
 
 ### Calculating MOEs of sums
 
