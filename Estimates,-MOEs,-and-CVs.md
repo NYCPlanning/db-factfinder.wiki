@@ -19,3 +19,7 @@ This method first [creates an instance](https://github.com/NYCPlanning/db-factfi
 ## Performance enhancements with cacheing and multiprocessing
 
 ## Calculating coefficient of variation
+
+After e and m are calculated in `calculate_c_e_m_p_z`, c [is calculated](https://github.com/NYCPlanning/db-factfinder/blob/8df9cc64c7649fe9a366cf8ef7b85d75da17cbbc/factfinder/calculate.py#L295), using the function [`get_c`](https://github.com/NYCPlanning/db-factfinder/blob/8df9cc64c7649fe9a366cf8ef7b85d75da17cbbc/factfinder/utils.py#L24-L28).
+
+If the estimate is 0 or the MOE is NULL, then c is NULL. Otherwise, `c = m / 1.645 / e * 100`. 
