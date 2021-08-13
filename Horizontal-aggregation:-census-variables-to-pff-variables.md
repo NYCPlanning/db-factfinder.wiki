@@ -33,7 +33,7 @@ Because input variables are (presumably) independent, the margin of error for ag
 | tract 1 | sqrt(1^2 + 2^2) = sqrt(5) |
 | tract 2 | sqrt(3^2 + 4^2)  = sqrt(25) |
 
-`PFF variable MOE (for a row) = Square root of the sum of squared input MOEs (for that row)`
+In general, `PFF variable MOE (for a row) = Square root of the sum of squared input MOEs (for that row)`
 
 > same comment as above.  Also, "presumably" are there cases when variables aren't independent.  Might be nice to explain so that knowledge is shared
 
