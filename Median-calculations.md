@@ -48,7 +48,7 @@ mdhi125t149 (125000 to 149999)| 41.0
 mdhi150t199 (150000 to 199999)| 41.0
 mdhhi200pl (200000 to 9999999)| 41.0
 
-And a a cumulative percent distribution of:
+And a cumulative percent distribution of:
 Input variable (range) | Cumulative percent
 -- | --
 mdhhiu10 (0 to 9999) | 48.78048780487805
@@ -68,9 +68,7 @@ mdhi125t149 (125000 to 149999)| 100.0
 mdhi150t199 (150000 to 199999)| 100.0
 mdhhi200pl (200000 to 9999999)| 100.0
 
-Calculating median estimates from binned data occurs in the [`median` method](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L29-L64) of the `Median` class. This method
-> for clarity should "This method" be replaced with "`Median` class method"?
-
+Calculating median estimates from binned data occurs in the [`median` method of the `Median` class](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L29-L64). This method
 calculates the median estimate by:
 
 1) Calculating the sum of all counts (N) within all input bins
