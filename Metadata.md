@@ -40,6 +40,7 @@ Metadata for a given factfinder variable are structured as follows
 
 **rounding**: Variable-specific number of digits for rounding final output estimates and MOEs
 
+**category**:
 
 ## Median metadata
 
