@@ -85,7 +85,7 @@ Median = (Lower boundary of the median-containing bin)
 
 ```
 
-> I think giving an example to demonstrate linear interpolation would be helpful
+> I think giving an example to demonstrate linear interpolation would be helpful https://www.youtube.com/watch?v=7ylzfTtZ5bA
 
 ## Top and bottom coding
 
