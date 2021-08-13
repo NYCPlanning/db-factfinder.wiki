@@ -4,11 +4,11 @@ Methods for calculating the median estimate and MOE for a given geography are in
 
 ## Estimate calculation
 
-Median estimates are calculated from count estimates of binned data. For example, median household income estimates are calculated from estimated counts of households with incomes in various ranges (under 10k, 10-14k, 15-19k, etc.). 
+Median estimates are calculated from count estimates of binned data. For example, median household income estimates are calculated from estimated count of households with incomes in various ranges (under 10k, 10-14k, 15-19k, etc.). 
 
 Below is an example of tract-level input variable estimates for median household income:
 
-Input variable (range) | Estimate of counts in range
+Input variable (range) | Estimate of count in range
 -- | --
 mdhhiu10 (0 to 9999)| 20.0
 mdhhi10t14 (10000 to 14999)| 0.0
@@ -76,12 +76,12 @@ calculates the median estimate by:
 1) Calculating the sum of all counts (N) within all input bins
 2) Using the cumulative distribution of counts within bins, identifies which bin contains N/2
 3) Using linear interpolation to estimate where within the bin identified in step 2 the median lies
-    - First, the difference between N/2 and the count accounted for by all lower bins represents how far within the median-containing bin the median lies.
-    - The median is assigned as that difference, times the width of the bin divided by the number of counts in that bin. 
+    - First, the difference between N/2 and the total count in all lower bins represents how far within the median-containing bin the median lies.
+    - The median is assigned as that difference, times the width of the bin divided by the count in that bin. 
 ```
 Median = (Lower boundary of the median-containing bin) 
-          + (N/2 - (Number of counts accounted for by bins below median-containing bin)) 
-            * (Difference between lower and upper boundaries of the median-containing group) / (Number of counts within the median-containing group)
+          + (N/2 - (Total count in all bins below median-containing bin)) 
+            * (Difference between min and max value of the median-containing group) / (Count within the median-containing group)
 
 ```
 
@@ -91,8 +91,8 @@ Median = (Lower boundary of the median-containing bin)
 
 Some medians undergo top- or bottom-coding, as described in the top_coding and bottom_coding sections of the median [metadata](https://github.com/NYCPlanning/db-factfinder/wiki/Metadata#median-metadata).
 
-If `top_coding` is True, medians falling within the bottom bin are set to the upper bound of the bottom bin. For example, if a geography's median household income is between 0 and 9999 based on the calculations described in the previous section, the median gets set to 9999.
-Similarly, if `bottom_coding` is True, medians falling within the top bin are set to the lower bound of the top bin. For example, if a geography's median household income is above 200000 based on the calculations described in the previous section, the median gets set to 200000.
+If `top_coding` is True, medians falling within the bottom bin are set to the max value of the bottom bin. For example, if a geography's median household income is between 0 and 9999 based on the calculations described in the previous section, the median gets set to 9999.
+Similarly, if `bottom_coding` is True, medians falling within the top bin are set to the min value of the top bin. For example, if a geography's median household income is above 200000 based on the calculations described in the previous section, the median gets set to 200000.
 
 ## MOE calculation
 
@@ -107,13 +107,13 @@ This standard error is added to and subtracted from 50, creating a 1SE interval 
 
 
 ### Comparing confidence interval boundaries to the cumulative distribution
-Then, `p_lower` and `p_upper` are compared to a cumulative percent distribution, [`cumm_dist`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L15), to determine which bins contain the boundaries for a 1SE interval around a 50% proportion. These bins are saved as [`lower_bin`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L16-L19) and [`upper_bin`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L20-L23).
+Then, `p_lower` and `p_upper` are compared to a cumulative percent distribution (see above), [`cumm_dist`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L15), to determine which bins contain the boundaries for a 1SE interval around a 50% proportion. These bins are saved as [`lower_bin`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L16-L19) and [`upper_bin`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L20-L23).
 
 For both `lower_bin` and `upper_bin`, the next step is to get the following values using the cumulative percent distribution of all input bins:
-- A1: The lower end of the range associated with the bin
-- A2: The lower end of the range associated with the next highest bin
-- C1: The cumulative percentage of counts strictly less than A1 (all counts accounted for by bins up to the one containing the boundary)
-- C2: The cumulative percentage of counts strictly less than A2 (all counts accounted for by bins up to and including the one containing the boundary)
+- A1: The min value the bin
+- A2: The min value of the next highest bin
+- C1: The cumulative percentage of counts strictly less than A1 (total counts in bins up to the one containing the boundary)
+- C2: The cumulative percentage of counts strictly less than A2 (total counts in bins up to and including the one containing the boundary)
 
 Calculation of A1, A2, C1, C2 for a given p occurs in the method [`base_case`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L86-L93).
 
@@ -122,9 +122,9 @@ A1, A2, C1, and C2 get calculated relative to both `lower_bin` and `upper_bin` b
 
 There are several exceptions in which A1, A2, C1, and C2 do not follow the base case. To account for exceptions, the methods [`lower_bound`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L98) and [`upper_bound`](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L124) subsequently modify the base case results according to the following:
 - [`lower_bin` is in the bottom bin](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L100-L103): C1 of the `lower_bin` is 0, and C2 of the lower bin is the percent of counts in the lowest bin.
-- [`lower_bin` is the first bin with any counts](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L105-L109): A1 of the `lower_bin` is 0, A2 of `lower_bin` is the lower boundary of the second bin
+- [`lower_bin` is the first bin with a count more than zero](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L105-L109): A1 of the `lower_bin` is 0, A2 of `lower_bin` is the lower boundary of the second bin
 - [`upper_bin` is the top bin](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L126-L129): A1 of `upper_bin` and A2 of `upper_bin` are both the lower boundary of the top bin
-- [`upper_bin` and `lower_bin` are both in the first bin with any counts](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L131-L134): A1 of `upper_bin` is 0, A2 of `upper_bin` is the lower boundary of the second bin
+- [`upper_bin` and `lower_bin` are both in the first bin with a count more than zero](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L131-L134): A1 of `upper_bin` is 0, A2 of `upper_bin` is the lower boundary of the second bin
 
 
 ### Calculate a confidence interval around the median
@@ -134,15 +134,15 @@ Once A1, A2, C1, and C2 are set, the method [`get_bound`](https://github.com/NYC
 CI boundary = (p - C1) * (A2 - A1) / (C2 - C1) + A1
 ```
 
-This equation is similar to the linear interpolation used in estimate calculation, but uses percent cumulative distributions rather than count cumulative distributions. In estimate calculation, we determined where within a given bin an estimate lies, assuming that all frequencies within that bin are uniformly distributed between the highest and lowest values of the bin. If the median was in the bin 1000 to 1499, which contained 45 counts, we assumed that these 45 counts were evenly distributed between 1000 and 1499.
+This equation is similar to the linear interpolation used in estimate calculation, but uses percent cumulative distributions rather than count cumulative distributions. In estimate calculation, we determined where within a given bin an estimate lies, assuming that all frequencies within that bin are uniformly distributed between the min and max values of the bin. If the median was in the bin 1000 to 1499, which contained 45 counts, we assumed that these 45 counts were evenly distributed between 1000 and 1499.
 
 Estimating where within a bin the boundary for a median confidence interval lies is similar. We first identified which bin contains percent 1SE away from 50%. From here, we assume that the cumulative percentage of counts contained within that bin is evenly distributed between its two extremes, i.e. if the bin 1000 to 1499 contains accounts for 30% to 40% of the cumulative counts, we assume that those 10% of total counts are evenly distributed between 1000 and 1499.
 
 The various components of the CI boundary calculation are:
 
-- **(p - C1)**: The difference between the 1SE boundary for the 50% proportion and the percent of counts accounted for by all bins below the one containing this boundary
+- **(p - C1)**: The difference between the 1SE boundary for the 50% proportion and the percent of counts that are in all bins below the one containing this boundary
 - **(A2 - A1)**: The width of the bin containing the 1SE boundary for the 50% proportion CI
-- **(C2 - C1)**: The percent of counts accounted for by bin containing boundary for 50% proportion CI
+- **(C2 - C1)**: The percent of counts that are in the bin containing boundary for 50% proportion CI
 - **(A1)**: The lowest value of the bin containing the 1SE boundary for the 50% proportion
 
 The method `get_bound` is used to calculate both the upper and lower boundaries of the confidence interval. When calculating the lower boundary of the median confidence interval, p refers to p_lower, and A1, A2, C1, C2 are all in reference to p_lower. Similarly, when calculating the upper boundary of the median confidence interval, p refers to p_upper.
@@ -157,6 +157,6 @@ MOE of the median = (Width of CI around the median) * 1.645 / 2
 
 In the following exceptions, the median MOE is set to NULL:
 - [The median is in the top bin](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L147-L148)
-- [There are no counts in any bin](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L149-L150)
+- [There are no non-zero counts in any bin](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L149-L150)
 - [The SE of 50% is greater than 50, meaning p_lower is negative](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L151-L152)
 - [`lower_bin` is the top bin](https://github.com/NYCPlanning/db-factfinder/blob/5172b0763f438a53a203d2078ce7be5b05b1fdf6/factfinder/median.py#L153-L154)
