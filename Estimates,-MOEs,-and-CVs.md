@@ -6,7 +6,7 @@ This method first [creates an instance](https://github.com/NYCPlanning/db-factfi
 
 ## Basic estimate and MOE workflow
 
-1) Determine from & to geotypes
+1) Determine from & to geography types
 
 2) Download input data
 
