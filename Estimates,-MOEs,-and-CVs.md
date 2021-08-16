@@ -6,13 +6,36 @@ This method first [creates an instance](https://github.com/NYCPlanning/db-factfi
 
 ## Basic estimate and MOE workflow
 
-1) Determine from & to geography types
+1) **Determine from & to geography types:** In cases where the requested geography type is not a standard Census geography, block group-, or tract-level data get aggregated to produce the requested estimates and MOEs. Logic and lookups necessary for geographic aggregation are year-specific python files in the [geography directory](https://github.com/NYCPlanning/db-factfinder/tree/dev/factfinder/geography). Each of these files defines an `AggregatedGeography` class, which contains an [`options` property](https://github.com/NYCPlanning/db-factfinder/blob/292ffb038c09c54a4e15c298a9b7c6197e4c1965/factfinder/geography/2010.py#L187-L205) of the form:
 
-2) Download input data
+```
+    {
+        "decennial": {
+            "tract": {"NTA": self.tract_to_nta, "cd": self.tract_to_cd},
+            "block": {
+                "cd_fp_500": self.block_to_cd_fp500,
+                "cd_fp_100": self.block_to_cd_fp100,
+                "cd_park_access": self.block_to_cd_park_access,
+            },
+        },
+        "acs": {
+            "tract": {"NTA": self.tract_to_nta, "cd": self.tract_to_cd},
+            "block group": {
+                "cd_fp_500": self.block_group_to_cd_fp500,
+                "cd_fp_100": self.block_group_to_cd_fp100,
+                "cd_park_access": self.block_group_to_cd_park_access,
+            },
+        },
+   }
+```
 
-3) Aggregate horizontally
+These lookups determine the necessary geography to download from the Census API in order to produce output for the requested geotype. For example, calculating ACS data at the NTA-level (the "to geography") requires raw data at the tract-level (the "from geography"), while calculating ACS data for the irregular park access region within each community district (cd_park_acess), requires raw data at the block group-level.
 
-4) Aggregate vertically
+2) **Download input data:**
+
+3) **Aggregate horizontally:**
+
+4) **Aggregate vertically:**
 
 ## Estimate & MOE workflow exceptions
 
