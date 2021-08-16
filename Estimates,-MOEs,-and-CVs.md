@@ -31,9 +31,9 @@ This method first [creates an instance](https://github.com/NYCPlanning/db-factfi
 
 These lookups determine the necessary geography to download from the Census API in order to produce output for the requested geotype. For example, calculating ACS data at the NTA-level (the "to geography") requires raw data at the tract-level (the "from geography"), while calculating ACS data for the irregular park access region within each community district (cd_park_acess), requires raw data at the block group-level.
 
-2) **Download input data:**
+2) **Download input data:** Once the necessary raw data geography format is identified, all necessary census variables are downloaded using the [`Download` class](https://github.com/NYCPlanning/db-factfinder/blob/292ffb038c09c54a4e15c298a9b7c6197e4c1965/factfinder/download.py#L14-L177). For more information on downloading data from the Census API using this class, see the ["Downloading data from the API" documentation page](https://github.com/NYCPlanning/db-factfinder/wiki/Downloading-data-from-the-API).
 
-3) **Aggregate horizontally:**
+3) **Aggregate horizontally:** If a pff_variable is a sum of multiple, mutually-exclusive census variables, the data downloaded in step 2 gets aggregated horizontally. For example, if `PFF Variable = Input 1 + Input 2`, horizontal aggregation first combines the two input census variables to calculate a PFF variable estimate and MOE for each row of the input data. For more information on this form of aggregation, see the ["Horizontal aggregation" documentation page](https://github.com/NYCPlanning/db-factfinder/wiki/Horizontal-aggregation:-census-variables-to-pff-variables).
 
 4) **Aggregate vertically:**
 
