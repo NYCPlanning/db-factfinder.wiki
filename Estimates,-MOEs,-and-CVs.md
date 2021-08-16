@@ -41,6 +41,11 @@ These lookups determine the necessary geography to download from the Census API 
 
 ## Estimate & MOE workflow exceptions
 
+Several variables require slight modifications to the workflow above. 
+
+- **Medians:**
+- **Special variables:**
+- **Profile-only variables:**
 
 
 ## Performance enhancements with cacheing and multiprocessing
