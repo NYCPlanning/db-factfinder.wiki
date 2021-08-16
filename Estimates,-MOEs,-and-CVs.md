@@ -33,9 +33,9 @@ These lookups determine the necessary geography to download from the Census API 
 
 2) **Download input data:** Once the necessary raw data geography format is identified, all necessary census variables are downloaded using the [`Download` class](https://github.com/NYCPlanning/db-factfinder/blob/292ffb038c09c54a4e15c298a9b7c6197e4c1965/factfinder/download.py#L14-L177). For more information on downloading data from the Census API using this class, see the ["Downloading data from the API" documentation page](https://github.com/NYCPlanning/db-factfinder/wiki/Downloading-data-from-the-API).
 
-3) **Aggregate horizontally:** If a pff_variable is a sum of multiple, mutually-exclusive census variables, the data downloaded in step 2 gets aggregated horizontally. For example, if `PFF Variable = Input 1 + Input 2`, horizontal aggregation first combines the two input census variables to calculate a PFF variable estimate and MOE for each row of the input data. For more information on this form of aggregation, see the ["Horizontal aggregation" documentation page](https://github.com/NYCPlanning/db-factfinder/wiki/Horizontal-aggregation:-census-variables-to-pff-variables).
+3) **Aggregate horizontally:** If a pff_variable is a sum of multiple, mutually-exclusive census variables, the data downloaded in step 2 gets aggregated "horizontally." For example, if `PFF Variable = Input 1 + Input 2`, horizontal aggregation first combines the two input census variables to calculate a PFF variable estimate and MOE for each row of the input data. For more information on this form of aggregation, see the ["Horizontal aggregation" documentation page](https://github.com/NYCPlanning/db-factfinder/wiki/Horizontal-aggregation:-census-variables-to-pff-variables).
 
-4) **Aggregate vertically:**
+4) **Aggregate vertically:** In cases where the requested geography is not a Census geography, the results of step 3 undergo "vertical" aggregation. For example, rows containing tract-level estimates and MOEs for a given PFF variable get combined to produce NTA-level estimates and MOEs. For more information on this form of aggregation, see the ["Vertical aggregation" documentation page](https://github.com/NYCPlanning/db-factfinder/wiki/Vertical-aggregation:-small-to-large-geographies).
 
 ## Estimate & MOE workflow exceptions
 
