@@ -6,6 +6,8 @@ This method first [creates an instance](https://github.com/NYCPlanning/db-factfi
 
 ## Basic estimate and MOE workflow
 
+The most straight-forward workflow for calculating estimates and MOEs of a given PFF variable is defined in the [`calculate_e_m` method](https://github.com/NYCPlanning/db-factfinder/blob/292ffb038c09c54a4e15c298a9b7c6197e4c1965/factfinder/calculate.py#L45-L90). This is the workflow for non-median, non-special variables.
+
 1) **Determine from & to geography types:** In cases where the requested geography type is not a standard Census geography, block group-, or tract-level data get aggregated to produce the requested estimates and MOEs. Logic and lookups necessary for geographic aggregation are year-specific python files in the [geography directory](https://github.com/NYCPlanning/db-factfinder/tree/dev/factfinder/geography). Each of these files defines an `AggregatedGeography` class, which contains an [`options` property](https://github.com/NYCPlanning/db-factfinder/blob/292ffb038c09c54a4e15c298a9b7c6197e4c1965/factfinder/geography/2010.py#L187-L205) of the form:
 
 ```
@@ -38,6 +40,8 @@ These lookups determine the necessary geography to download from the Census API 
 4) **Aggregate vertically:** In cases where the requested geography is not a Census geography, the results of step 3 undergo "vertical" aggregation. For example, rows containing tract-level estimates and MOEs for a given PFF variable get combined to produce NTA-level estimates and MOEs. For more information on this form of aggregation, see the ["Vertical aggregation" documentation page](https://github.com/NYCPlanning/db-factfinder/wiki/Vertical-aggregation:-small-to-large-geographies).
 
 ## Estimate & MOE workflow exceptions
+
+
 
 ## Performance enhancements with cacheing and multiprocessing
 
