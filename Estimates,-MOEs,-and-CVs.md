@@ -43,9 +43,11 @@ These lookups determine the necessary geography to download from the Census API 
 
 Several variables require slight modifications to the workflow above. 
 
-- **Medians:**
-- **Special variables:**
-- **Profile-only variables:**
+- **Medians:** For medians, estimate and MOE calculations occur in the [`calculate_e_m_median` method](https://github.com/NYCPlanning/db-factfinder/blob/292ffb038c09c54a4e15c298a9b7c6197e4c1965/factfinder/calculate.py#L131-L149), rather than `calculate_e_m`. When downloading data (step 2 above), all necessary variables of counts within bins get downloaded. Horizontal and vertical aggregation (steps 3 & 4) are handled by the `Median` class. For more information about medians, see the ["Median calculation" documentation page](https://github.com/NYCPlanning/db-factfinder/blob/292ffb038c09c54a4e15c298a9b7c6197e4c1965/factfinder/calculate.py#L131-L149).
+
+- **Special variables:** Several PFF variables are combinations of census variables, but are not simple sums. In these cases, horizontal aggregation relies on variable-specific formulas contained in special.py. For more information about special variable calculation, which occurs in [`calculate_e_m_special`](https://github.com/NYCPlanning/db-factfinder/blob/292ffb038c09c54a4e15c298a9b7c6197e4c1965/factfinder/calculate.py#L182-L194), see the ["Special variables" section of the Horizontal aggregation documentation page](https://github.com/NYCPlanning/db-factfinder/wiki/Horizontal-aggregation:-census-variables-to-pff-variables#special-variables).
+
+- **Profile-only variables:** For some PFF variables, estimates and MOEs are available both in reference to a count, and a percent of the larger population. In these cases, the downloading step also includes the download of associated percent estimate and percent MOE data. Estimate and MOE calculations for profile-only variables occur in [`calculate_e_m_p_z`](https://github.com/NYCPlanning/db-factfinder/blob/292ffb038c09c54a4e15c298a9b7c6197e4c1965/factfinder/calculate.py#L109-L129). There is no vertical aggregation associated with these cases. For more information about profile-only calculations for non-aggregated geography types, see the [exceptions section of the "Percent Estimate and Percent MOE" documentation page](https://github.com/NYCPlanning/db-factfinder/wiki/Percent-Estimates-and-Percent-MOEs#exceptions-to-calculating-base-estimate-and-moe). 
 
 
 ## Performance enhancements with cacheing and multiprocessing
