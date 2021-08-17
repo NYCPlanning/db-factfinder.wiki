@@ -52,6 +52,12 @@ Several variables require slight modifications to the workflow above.
 
 ## Performance enhancements with cacheing and multiprocessing
 
+In order to improve performance, both raw data and calculated estimate and MOE data get cached locally. When downloading data from the Census API, the `Download` class first checks to see if the same variables for the same geographies exist in the local cache, implemented [here](https://github.com/NYCPlanning/db-factfinder/blob/292ffb038c09c54a4e15c298a9b7c6197e4c1965/factfinder/download.py#L147-L155). If so, the raw data is read from the cache and is not re-downloaded. Otherwise, raw data is obtained via the API and [saved to the cache](https://github.com/NYCPlanning/db-factfinder/blob/292ffb038c09c54a4e15c298a9b7c6197e4c1965/factfinder/download.py#L176) for future calls, using the [`write_to_cache` utility function](https://github.com/NYCPlanning/db-factfinder/blob/292ffb038c09c54a4e15c298a9b7c6197e4c1965/factfinder/utils.py#L63-L69).
+
+Caching also occurs after raw data is transformed into PFF variable estimates and MOEs. The method `calculate_e_m`, described above, first checks to see if previously calculated data are saved in the cache, in [these lines](https://github.com/NYCPlanning/db-factfinder/blob/292ffb038c09c54a4e15c298a9b7c6197e4c1965/factfinder/calculate.py#L49-L58). If so, estimate and MOE data are read from local files rather than being recalculated. First time calculations (ones not already in the cache), are added to the cache [here](https://github.com/NYCPlanning/db-factfinder/blob/292ffb038c09c54a4e15c298a9b7c6197e4c1965/factfinder/calculate.py#L87-L89).
+
+In cases where a single PFF variable is a combination of multiple input PFF variables (such as the binned data used to calculate medians), inputs are calculated in parallel. The method [`calculate_e_m_multiprocessing`](https://github.com/NYCPlanning/db-factfinder/blob/292ffb038c09c54a4e15c298a9b7c6197e4c1965/factfinder/calculate.py#L30-L43) is a wrapper function that calls either `calculate_e_m` or `calculate_e_m_special` over a list of input PFF variables.
+
 ## Calculating coefficient of variation
 
 After e and m are calculated in `calculate_c_e_m_p_z`, c [is calculated](https://github.com/NYCPlanning/db-factfinder/blob/8df9cc64c7649fe9a366cf8ef7b85d75da17cbbc/factfinder/calculate.py#L295), using the function [`get_c`](https://github.com/NYCPlanning/db-factfinder/blob/8df9cc64c7649fe9a366cf8ef7b85d75da17cbbc/factfinder/utils.py#L24-L28).
