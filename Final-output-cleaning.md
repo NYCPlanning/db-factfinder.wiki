@@ -3,7 +3,7 @@
 After c, e, m, p, and z are calculated using [`calculate_c_e_m_p_z`](https://github.com/NYCPlanning/db-factfinder/blob/292ffb038c09c54a4e15c298a9b7c6197e4c1965/factfinder/calculate.py#L196-L296), values are rounded and cleaned based on the rules contained in the methods [`cleaning`](https://github.com/NYCPlanning/db-factfinder/blob/dev/factfinder/calculate.py#L298-L387) and [`rounding`](https://github.com/NYCPlanning/db-factfinder/blob/292ffb038c09c54a4e15c298a9b7c6197e4c1965/factfinder/utils.py#L51-L60). 
 
 ## Rounding 
-The utility function [`rounding`](https://github.com/NYCPlanning/db-factfinder/blob/292ffb038c09c54a4e15c298a9b7c6197e4c1965/factfinder/utils.py#L51-L60) rounds estimates and MOEs to the number of digits [specified in the metadata](https://github.com/NYCPlanning/db-factfinder/wiki/Metadata#metadata-structure).
+The utility function [`rounding`](https://github.com/NYCPlanning/db-factfinder/blob/292ffb038c09c54a4e15c298a9b7c6197e4c1965/factfinder/utils.py#L51-L60) rounds estimates and MOEs to the number of digits [specified in the metadata](https://github.com/NYCPlanning/db-factfinder/wiki/Metadata#metadata-structure). All c, p, and z are rounded to a single decimal place, regardless of the number of digits specified in the metadata. Note that the logic used to clean data (described in the next section), refer to the rounded values rather than the raw values.
 
 ## Cleaning
 The following rules modify the rounded results of `calculate_c_e_m_p_z`, in the order listed. The purpose of these cleaning steps is to remove invalid values.
