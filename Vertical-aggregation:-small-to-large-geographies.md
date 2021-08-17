@@ -19,7 +19,16 @@ Relationships between geographic areas are maintained in the directory [`data/lo
 
 Each decennial year corresponds with a different version of the `AggregateGeography` class. These classes are defined in year-specific python files in the [geography directory](https://github.com/NYCPlanning/db-factfinder/tree/dev/factfinder/geography).
 
-The `AggregateGeography` class (for both years) contains a property [`lookup_geo`](https://github.com/NYCPlanning/db-factfinder/blob/292ffb038c09c54a4e15c298a9b7c6197e4c1965/factfinder/geography/2010.py#L17-L38). This property is a DataFrame with parsed columns from the geographic lookups in the data directory.
+### Class properties and methods
+**lookup_geo:** The `AggregateGeography` class (for both years) contains a property [`lookup_geo`](https://github.com/NYCPlanning/db-factfinder/blob/292ffb038c09c54a4e15c298a9b7c6197e4c1965/factfinder/geography/2010.py#L17-L38). This property is a DataFrame with parsed columns from the geographic lookups in the data directory.
+
+**options:**
+
+**aggregated_geography:**
+
+**format_geoid:**
+
+**Functions to convert smaller to larger geography types**
 
 
 
