@@ -17,6 +17,8 @@ Relationships between geographic areas are maintained in the directory [`data/lo
 
 ## `AggregateGeography` Class
 
+Each decennial year corresponds with a different version of the `AggregateGeography` class. These classes are defined in year-specific python files in the [geography directory](https://github.com/NYCPlanning/db-factfinder/tree/dev/factfinder/geography).
+
 ## Calculating aggregate estimates
 
 ## Calculating aggregate MOEs
