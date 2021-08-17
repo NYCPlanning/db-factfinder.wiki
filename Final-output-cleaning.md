@@ -36,4 +36,9 @@ The following rules modify the rounded results of `calculate_c_e_m_p_z`, in the 
 - If the variable is a special variable, p is set to NULL
 - If the variable is a special variable, z is set to NULL
 
+## GEOID Formatting
+
+The method [`labs_geoid`](https://github.com/NYCPlanning/db-factfinder/blob/292ffb038c09c54a4e15c298a9b7c6197e4c1965/factfinder/calculate.py#L389-L410) translates census geoids into the format displayed in the PFF application. Because the list of geography types changed in 2020, this method relies on year-specific functions, [`format_geoid`](https://github.com/NYCPlanning/db-factfinder/blob/292ffb038c09c54a4e15c298a9b7c6197e4c1965/factfinder/geography/2010.py#L213-L230), contained in the `AggregatedGeography` classes.
+
+These translations primarily involve replacing FIPS county codes with borough abbreviations or codes.
 
