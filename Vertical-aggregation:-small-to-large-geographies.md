@@ -4,7 +4,7 @@ If the requested geography type is not a Census geography, tract- or block-group
 
 In general, aggregate geography types include:
 - NTA
-- CDTA
+- CDTA (post 2020)
 - Portion of Community Districts within 100 year floodplain
 - Portion of Community Districts within 500 year floodplain
 - Portion of Community Districts within walking distance of a park
