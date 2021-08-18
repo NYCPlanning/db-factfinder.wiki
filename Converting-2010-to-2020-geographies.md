@@ -87,8 +87,8 @@ Using the example above, MOE is calculated as follows:
 
 2020 Tract | 2010 Tract	| Ratio | Estimate (2010) | MOE (2010) | Estimate (2020) | MOE (2020)
 -- | -- | -- | -- | -- | -- | --
-1.1 | 1 | .75 | 1000 | 100 | 750 | 7.96309 * (75)^0.56901 = 93
-1.2 | 1 | .25 | 1000 | 100 | 250 | 7.96309 * (25)^0.56901 = 
+1.1 | 1 | .75 | 1000 | 100 | 750 | 7.96309 * (75)^0.56901 = 92.8988
+1.2 | 1 | .25 | 1000 | 100 | 250 | 7.96309 * (25)^0.56901 = 49.7191
 
 ## Calculating 2020 tract-level estimates and MOEs in cases of merges
 
