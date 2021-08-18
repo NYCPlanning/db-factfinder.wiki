@@ -32,7 +32,7 @@ For cases of merges, ratios are 1 if the entireties of multiple 2010 tracts are 
 
 These ratios are used to proportionately allocate count values from 2010 to 2020 tracts. Tract-to-tract conversion is the first step before higher-level spatial aggregation. For more information about aggregating census tracts into larger geographies, see the [vertical aggregation documentation page](https://github.com/NYCPlanning/db-factfinder/wiki/Vertical-aggregation:-small-to-large-geographies).
 
-## Calculating 2020 tract-level estimates
+## Calculating 2020 tract-level estimates & MOEs in cases of splits
 
 Conversion of 2010 tract-level estimates and MOEs occurs in the [`AggregateGeography` class](https://github.com/NYCPlanning/db-factfinder/blob/292ffb038c09c54a4e15c298a9b7c6197e4c1965/factfinder/geography/2010_to_2020.py#L12-L220) for year `2010_to_2020`. This class contains a method [`ct2010_to_ct2020`](https://github.com/NYCPlanning/db-factfinder/blob/292ffb038c09c54a4e15c298a9b7c6197e4c1965/factfinder/geography/2010_to_2020.py#L74-L101), which takes a DataFrame of 2010 tract-level data and returns a DataFrame of 2020 tract-level data (as estimated using the proportional allocation of total population).
 
@@ -58,11 +58,39 @@ First, we [merge the 2010 data with the ratios](https://github.com/NYCPlanning/d
 1.1 | 1 | .75 | 1000 | 100 | 1000 * .75 = 750
 1.2 | 1 | .25 | 1000 | 100 | 1000 * .25 = 250
 
+Calculating 2020 MOEs depends on an empirically-derived formula, [`convert_moe`](https://github.com/NYCPlanning/db-factfinder/blob/292ffb038c09c54a4e15c298a9b7c6197e4c1965/factfinder/geography/2010_to_2020.py#L64-L72):
 
-## Calculating 2020 tract-level MOEs
+- If the ratio is 1 (not a tract split), 2020 MOE is the same as 2010 MOE
+- If the 2020 estimate is 0 (prior to any rounding), the 2020 MOE is NULL
+- If `((ratio * 100)^(0.56901)) * 7.96309 >= 100`, the 2010 MOE is the same as the 2020 MOE
+- Otherwise, the 2020 MOE is equal to: `((((ratio * 100)^(0.56901)) * 7.96309) / 100) * (2010 MOE)`
 
+This formula comes from an empirical model capturing the relationships between published block group MOEs as a percent of published tract MOEs and block group estimates as a percent of tract estimates,  with R-squared of 0.81:
 
+```(block group MOEs as a percent of tract MOEs) = 7.96309 * (block group estimates as a percent of tract estimates)^0.56901```
 
+This formula is based on 10 selected variables, for 314 random NYC block groups. 
+* Males 85 years and older
+* Nonhispanic of 2 or more races
+* Single female household with children
+* 65 years and older living alone
+* Household income 00,000 or more
+* Worked from home
+* Employed civilians 16 years and older
+* Occupied housing with a mortgage
+* Vacant housing units
+* GRAPI 30% to 34.9%
+
+The nested relationship of block groups within tracts mimics the relationship of 2020 tracts within 2010 tracts in cases of a tract split.
+
+Using the example above, MOE is calculated as follows:
+
+2020 Tract | 2010 Tract	| Ratio | Estimate (2010) | MOE (2010) | Estimate (2020) | MOE (2020)
+-- | -- | -- | -- | -- | --
+1.1 | 1 | .75 | 1000 | 100 | 750 | 7.96309 * (75)^0.56901 = 93
+1.2 | 1 | .25 | 1000 | 100 | 250 | 7.96309 * (25)^0.56901 = 
+
+## Calculating 2020 tract-level estimates and MOEs in cases of merges
 
 
 ![factfinder_convert](https://user-images.githubusercontent.com/12535039/120022785-e3b45280-bfba-11eb-84a3-9b36776f0761.png)
