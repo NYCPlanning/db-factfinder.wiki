@@ -14,11 +14,7 @@ The following rules modify the rounded results of `calculate_c_e_m_p_z`, in the 
 - If p is 100 or NULL (including values overwritten by the above rule), z is set to NULL
 
 **Zero estimates**
-- If e is 0, c is set to NULL
-- If e is 0 and the variable is not a base variable, m is set to NULL
-- If e is 0, the variable is a base variable, and m is NULL, m is set to 0
-- If e is 0, p is set to NULL
-- If e is 0, z is set to NULL
+- If e is 0, c, m, p, z is set to NULL
 
 **Base variables**
 - If the variable is a base variable, the geography type is either borough or city, and c is NULL, c is set to 0
