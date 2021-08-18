@@ -117,6 +117,17 @@ At this point, rows of the joined table are aggregated to get 2020 tract-level d
 2 | 100 + 200 = 300 | SQRT(10^2 + 20^2) = 22.3607
 
 
+## Converting from 2010 tracts to other 2020 geographies
 
+If the requested geography type is not a tract, but is instead another 2020 geography type (NTA, CDTA, etc.), other methods in the [`AggregateGeography` class](https://github.com/NYCPlanning/db-factfinder/blob/292ffb038c09c54a4e15c298a9b7c6197e4c1965/factfinder/geography/2010_to_2020.py#L12-L220) first call [`ct2010_to_ct2020`](https://github.com/NYCPlanning/db-factfinder/blob/292ffb038c09c54a4e15c298a9b7c6197e4c1965/factfinder/geography/2010_to_2020.py#L74-L101) to estimate 2020 tract-level data. From there, aggregation proceeds using the same techniques as other data years. For example, the method [tract_to_cdta](https://github.com/NYCPlanning/db-factfinder/blob/292ffb038c09c54a4e15c298a9b7c6197e4c1965/factfinder/geography/2010_to_2020.py#L120-L135):
+1) Converts 2010 tracts to 2020 tracts using the workflow described above
+2) Joins the resulting 2020 tract-level data with the [`2010_to_2020 lookup_geo`](https://github.com/NYCPlanning/db-factfinder/blob/dev/factfinder/data/lookup_geo/2010_to_2020/lookup_geo.csv) (for more information about spatial lookups, see [here](https://github.com/NYCPlanning/db-factfinder/wiki/Vertical-aggregation:-small-to-large-geographies#geographic-relationships))
+3) Groups by 2020 NTA field, `nta_geoid`, using aggregation techniques defined in [`create_output`](https://github.com/NYCPlanning/db-factfinder/blob/292ffb038c09c54a4e15c298a9b7c6197e4c1965/factfinder/geography/2010_to_2020.py#L45-L57)
+4) Renames `nta_geoid` as `geoid` and sets `geotype` to "NTA" to standardize format
+
+
+## Entire PFF workflow in cases of converting 2010 to 2020 data
+
+The following image shows the entire workflow for converting 2010 to 2020 geographies. The example shown is transforming 2019 ACS data into 2020 NTA-level data for the PFF variable capturing the population of South Asian origin, or `asnsouth`.
 
 ![factfinder_convert](https://user-images.githubusercontent.com/12535039/120022785-e3b45280-bfba-11eb-84a3-9b36776f0761.png)
