@@ -23,7 +23,7 @@ For example:
 
 These proportions are contained in [`ratio.csv`](https://github.com/NYCPlanning/db-factfinder/blob/dev/factfinder/data/lookup_geo/2010_to_2020/ratio.csv), in the following format (using the above example for demonstration):
 
-boroct2020 | boroct2010	| ratio
+2020 Tract | 2010 Tract | ratio
 -- | -- | --
 1.1 | 1 | .75
 1.2 | 1 | .25
@@ -93,6 +93,30 @@ Using the example above, MOE is calculated as follows:
 MOEs and estimates are rounded in the [final cleaning and rounding step](https://github.com/NYCPlanning/db-factfinder/wiki/Final-output-cleaning).
 
 ## Calculating 2020 tract-level estimates and MOEs in cases of merges
+
+Cases of tract merges are much simpler, and generally follow the same logic as other [small-to-large spatial aggregation](https://github.com/NYCPlanning/db-factfinder/wiki/Vertical-aggregation:-small-to-large-geographies).
+
+Consider the following example, representing a complete merge of 2.1 and 2.2 into 2:
+
+2020 Tract | 2010 Tract | ratio
+-- | -- | --
+2 | 2.1 | 1
+2 | 2.2 | 1
+
+In this case, joining with an example 2010 tract-level dataset would produce:
+
+2020 Tract | 2010 Tract | ratio | Estimate (2010) | MOE (2010) | Estimate (2020) | MOE (2020)
+-- | -- | -- | -- | -- | -- | --
+2 | 2.1 | 1 | 100 | 10 | 100 * 1 = 100 | 10
+2 | 2.2 | 1 | 200 | 20 | 200 * 1 = 200 | 20
+
+At this point, rows of the joined table are aggregated to get 2020 tract-level data, following [these steps](https://github.com/NYCPlanning/db-factfinder/wiki/Vertical-aggregation:-small-to-large-geographies#functions-to-convert-smaller-to-larger-geography-types).
+
+2020 Tract | Estimate (2020) | MOE (2020)
+-- | -- | -- 
+2 | 100 + 200 = 300 | SQRT(10^2 + 20^2) = 22.3607
+
+
 
 
 ![factfinder_convert](https://user-images.githubusercontent.com/12535039/120022785-e3b45280-bfba-11eb-84a3-9b36776f0761.png)
