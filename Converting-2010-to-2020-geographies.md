@@ -28,9 +28,36 @@ boroct2020 | boroct2010	| ratio
 1.1 | 1 | .75
 1.2 | 1 | .25
 
+For cases of merges, ratios are 1 if the entireties of multiple 2010 tracts are combined into a new, larger 2020 tract.
+
 These ratios are used to proportionately allocate count values from 2010 to 2020 tracts. Tract-to-tract conversion is the first step before higher-level spatial aggregation. For more information about aggregating census tracts into larger geographies, see the [vertical aggregation documentation page](https://github.com/NYCPlanning/db-factfinder/wiki/Vertical-aggregation:-small-to-large-geographies).
 
 ## Calculating 2020 tract-level estimates
+
+Conversion of 2010 tract-level estimates and MOEs occurs in the [`AggregateGeography` class](https://github.com/NYCPlanning/db-factfinder/blob/292ffb038c09c54a4e15c298a9b7c6197e4c1965/factfinder/geography/2010_to_2020.py#L12-L220) for year `2010_to_2020`. This class contains a method [`ct2010_to_ct2020`](https://github.com/NYCPlanning/db-factfinder/blob/292ffb038c09c54a4e15c298a9b7c6197e4c1965/factfinder/geography/2010_to_2020.py#L74-L101), which takes a DataFrame of 2010 tract-level data and returns a DataFrame of 2020 tract-level data (as estimated using the proportional allocation of total population).
+
+Consider the example tract split described above, along with the following example 2010 tract-level estimates:
+
+2010 Tract | Workers Under 16 Estimate | Workers Under 16 MOE
+-- | -- | --
+1 | 1000 | 100
+
+In order to estimate the number of workers under 16 in 2020 tacts 1.1 and 1.2, we assume that the spatial distribution of workers under 16 is well-approximated by the spatial distribution of total people within the tract.
+
+First, we [merge the 2010 data with the ratios](https://github.com/NYCPlanning/db-factfinder/blob/292ffb038c09c54a4e15c298a9b7c6197e4c1965/factfinder/geography/2010_to_2020.py#L79-L84) described in the previous section, yielding:
+
+2020 Tract | 2010 Tract	| Ratio | Estimate (2010) | MOE (2010)
+-- | -- | -- | -- | -- 
+1.1 | 1 | .75 | 1000 | 100
+1.2 | 1 | .25 | 1000 | 100
+
+2020 tract-level estimates are simply the 2010 estimate multiplied by the ratio:
+
+2020 Tract | 2010 Tract	| Ratio | Estimate (2010) | MOE (2010) | Estimate (2020) 
+-- | -- | -- | -- | -- | --
+1.1 | 1 | .75 | 1000 | 100 | 1000 * .75 = 750
+1.2 | 1 | .25 | 1000 | 100 | 1000 * .25 = 250
+
 
 ## Calculating 2020 tract-level MOEs
 
