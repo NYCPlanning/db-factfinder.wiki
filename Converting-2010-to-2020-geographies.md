@@ -71,10 +71,10 @@ This formula comes from an empirical model capturing the relationships between p
 
 This formula is based on 10 selected variables, for 314 random NYC block groups. 
 * Males 85 years and older
-* Nonhispanic of 2 or more races
+* Non-hispanic of 2 or more races
 * Single female household with children
 * 65 years and older living alone
-* Household income 00,000 or more
+* Household income $200,000 or more
 * Worked from home
 * Employed civilians 16 years and older
 * Occupied housing with a mortgage
