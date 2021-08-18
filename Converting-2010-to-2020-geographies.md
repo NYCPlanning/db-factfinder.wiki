@@ -110,7 +110,7 @@ In this case, joining with an example 2010 tract-level dataset would produce:
 2 | 2.1 | 1 | 100 | 10 | 100 * 1 = 100 | 10
 2 | 2.2 | 1 | 200 | 20 | 200 * 1 = 200 | 20
 
-At this point, rows of the joined table are aggregated to get 2020 tract-level data, following [these steps](https://github.com/NYCPlanning/db-factfinder/wiki/Vertical-aggregation:-small-to-large-geographies#functions-to-convert-smaller-to-larger-geography-types).
+At this point, rows of the joined table are aggregated to get 2020 tract-level data, following [these steps](https://github.com/NYCPlanning/db-factfinder/wiki/Vertical-aggregation:-small-to-large-geographies#functions-to-convert-smaller-to-larger-geography-types). Estimates are summed, and MOEs are aggregated using the square root of a sum of squares, in [`agg_moe`](https://github.com/NYCPlanning/db-factfinder/blob/292ffb038c09c54a4e15c298a9b7c6197e4c1965/factfinder/geography/2010_to_2020.py#L60-L61).
 
 2020 Tract | Estimate (2020) | MOE (2020)
 -- | -- | -- 
